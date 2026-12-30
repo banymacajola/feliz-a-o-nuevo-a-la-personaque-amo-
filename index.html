@@ -1205,7 +1205,7 @@
   <canvas id="fireworks" aria-hidden="true"></canvas>
   <div class="floating-hearts" id="floating-hearts" aria-hidden="true"></div>
 
-  <section class="welcome" id="welcome" aria-labelledby="welcome-title">
+  <section class="welcome is-gone" id="welcome" aria-labelledby="welcome-title" aria-hidden="true">
     <div class="welcome-inner">
       <svg class="welcome-art" viewBox="0 0 240 250" role="img" aria-labelledby="welcome-snowman-title">
         <title id="welcome-snowman-title">Un muñeco de nieve con gorrito y bufanda</title>
@@ -1270,7 +1270,7 @@
     <button class="button page-arrow" id="next-page" type="button" aria-label="Página siguiente">→</button>
   </nav>
 
-  <main class="experience" id="experience" aria-hidden="true">
+  <main class="experience is-visible" id="experience" aria-hidden="false">
     <header class="topbar">
       <a class="brand" href="#inicio"><span class="brand-icon" aria-hidden="true">✦</span> Un regalito para ti</a>
       <button class="button button-secondary" id="music-button" type="button" aria-pressed="false" aria-label="Activar música">
@@ -1278,7 +1278,7 @@
       </button>
     </header>
 
-    <section class="hero story-page" id="inicio" aria-labelledby="hero-title" aria-hidden="true">
+    <section class="hero story-page is-active" id="inicio" aria-labelledby="hero-title" aria-hidden="false">
       <span class="twinkle twinkle-one" aria-hidden="true">✦</span>
       <span class="twinkle twinkle-two" aria-hidden="true">✧</span>
       <span class="twinkle twinkle-three" aria-hidden="true">✦</span>
@@ -1469,7 +1469,7 @@
       const nextPageButton = document.getElementById("next-page");
       const pageButtons = [...document.querySelectorAll(".page-select")];
       const pageNumber = document.getElementById("page-number");
-      let currentPage = -1;
+      let currentPage = 0;
       const audio = {
         context: null,
         timer: null,
@@ -1579,6 +1579,7 @@
           page.setAttribute("aria-hidden", String(!isActive));
         });
         updatePageNavigation();
+        document.body.style.overflow = "";
         experience.classList.toggle("show-footer", currentPage === pages.length - 1);
         window.scrollTo({ top: 0, behavior: reduceMotion.matches ? "instant" : "smooth" });
       }
